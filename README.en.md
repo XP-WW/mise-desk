@@ -22,6 +22,17 @@ Keep Node.js 22 as your default and use Node.js 20 in one project. MiseDesk uses
 
 The macOS builds have ad hoc signatures and have not been notarized. The Windows installers are unsigned. Your system may display a warning. Download from this repository and compare the [SHA-256 checksums](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/SHA256SUMS.txt) with the output of `shasum -a 256` on macOS, `Get-FileHash` in PowerShell or `sha256sum` on Linux, followed by the filename.
 
+<details>
+<summary>macOS says the developer "cannot be verified"?</summary>
+
+That is Gatekeeper's standard prompt for apps without Apple notarization. Allow it once and it keeps opening normally:
+
+1. After the warning appears, open **System Settings → Privacy & Security**, scroll down and click **"Open Anyway"**, then confirm with your login password.
+2. Or right-click MiseDesk in Applications and choose **Open**.
+3. Prefer the terminal? Run `xattr -dr com.apple.quarantine /Applications/MiseDesk.app` after unzipping to strip the quarantine flag, then double-click as usual.
+
+</details>
+
 This release has been run on Apple silicon. The remaining packages were cross-built and still need testing on their target systems.
 
 ## Use a different Node.js version in one project

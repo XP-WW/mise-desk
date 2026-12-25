@@ -25,6 +25,17 @@
 macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系统可能提示无法验证开发者，请从本仓库下载并核对 [SHA-256 校验值](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/SHA256SUMS.txt)。本版已在 Apple 芯片 Mac 上运行验证，其他平台为交叉构建，尚未逐一实机测试。
 
 <details>
+<summary>Mac 提示“无法验证开发者”或“无法打开”怎么办？</summary>
+
+这是 macOS 门禁（Gatekeeper）对未公证应用的正常拦截，放行一次即可长期使用：
+
+1. 出现拦截提示后，打开 **系统设置 → 隐私与安全性**，拉到底部点击 **“仍要打开”**，输入登录密码确认。
+2. 或者：在“应用程序”中**右键**点击 MiseDesk，选择 **“打开”**。
+3. 习惯终端的话，下载解压后执行 `xattr -dr com.apple.quarantine /Applications/MiseDesk.app` 移除隔离标记，之后双击即可打开。
+
+</details>
+
+<details>
 <summary>如何校验下载文件？</summary>
 
 在下载目录打开终端，运行对应命令。请将示例文件名换成你下载的文件名，确认结果和校验文件中对应的值一致。
