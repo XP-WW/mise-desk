@@ -39,7 +39,9 @@ Open **设置 → 环境安装位置 → 更改目录** and select an empty fold
 
 Switching directories keeps existing files and configuration in place. Versions missing from the new directory can be installed or imported. This setting uses [MISE_INSTALLS_DIR](https://mise.jdx.dev/directories.html). The mise executable, cache and configuration files stay where they are.
 
-Select Bash/Zsh, Fish or PowerShell under **同步到终端**. Copy the command and run it before activating mise. Add it to your shell startup file for future sessions and remove it when you restore the default. MiseDesk leaves your startup files untouched.
+Select Bash/Zsh, Fish or PowerShell under **同步到终端**. Copy the command and run it before activating mise. Add it to your shell startup file for future sessions and remove it when you restore the default. MiseDesk leaves your startup files untouched. On Windows, MiseDesk automatically writes `MISE_INSTALLS_DIR` to the user environment (and removes it when restoring the default), so newly opened CMD, PowerShell and Git Bash windows see the same directory.
+
+Local-linked versions take the name you give them on import (for example `1.8.0_504` read from a JDK's `release` file), which differs from downloadable backend versions such as `temurin-8.0.x`. Links live inside the tool installation directory, so every terminal needs `MISE_INSTALLS_DIR` to find them. **环境诊断** can also move external installs from the Windows machine PATH (which always beats the user PATH) to the user PATH after your elevation consent.
 
 ![Install directory and terminal setup](docs/install-directory.png)
 
