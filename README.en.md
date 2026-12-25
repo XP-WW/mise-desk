@@ -2,9 +2,9 @@
 <h1 align="center">MiseDesk</h1>
 <p align="center">Install development tools and switch versions across projects with a desktop app for mise.</p>
 <p align="center">
-  <a href="https://github.com/XP-WW/mise-ui/releases/latest"><strong>Latest release</strong></a> ·
-  <a href="https://github.com/XP-WW/mise-ui/releases">All versions</a> ·
-  <a href="https://github.com/XP-WW/mise-ui/issues">Report an issue</a> ·
+  <a href="https://github.com/XP-WW/mise-desk/releases/latest"><strong>Latest release</strong></a> ·
+  <a href="https://github.com/XP-WW/mise-desk/releases">All versions</a> ·
+  <a href="https://github.com/XP-WW/mise-desk/issues">Report an issue</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
@@ -12,15 +12,15 @@
 
 Keep Node.js 22 as your default and use Node.js 20 in one project. MiseDesk uses your local [mise](https://mise.jdx.dev/) installation and reuses its tools and configuration. The app interface is currently in Simplified Chinese. This guide includes the Chinese button labels so you can follow along.
 
-## Get MiseDesk 1.1.1
+## Get MiseDesk 1.2.0
 
 | Platform | x64 | ARM64 | How to install |
 | --- | --- | --- | --- |
-| macOS | [Intel ZIP](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-mac-x64.zip) | [Apple silicon ZIP](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-mac-arm64.zip) | Unzip and drag MiseDesk into Applications. |
-| Windows | [x64 installer](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-win-x64.exe) | [ARM64 installer](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-win-arm64.exe) | Run the downloaded EXE. |
-| Linux | [x86_64 AppImage](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-linux-x86_64.AppImage) | [ARM64 AppImage](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-linux-arm64.AppImage) | Mark the file as executable and launch it. |
+| macOS | [Intel ZIP](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-mac-x64.zip) | [Apple silicon ZIP](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-mac-arm64.zip) | Unzip and drag MiseDesk into Applications. |
+| Windows | [x64 installer](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-win-x64.exe) | [ARM64 installer](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-win-arm64.exe) | Run the downloaded EXE. |
+| Linux | [x86_64 AppImage](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-linux-x86_64.AppImage) | [ARM64 AppImage](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-linux-arm64.AppImage) | Mark the file as executable and launch it. |
 
-The macOS builds have ad hoc signatures and have not been notarized. The Windows installers are unsigned. Your system may display a warning. Download from this repository and compare the [SHA-256 checksums](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/SHA256SUMS.txt) with the output of `shasum -a 256` on macOS, `Get-FileHash` in PowerShell or `sha256sum` on Linux, followed by the filename.
+The macOS builds have ad hoc signatures and have not been notarized. The Windows installers are unsigned. Your system may display a warning. Download from this repository and compare the [SHA-256 checksums](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/SHA256SUMS.txt) with the output of `shasum -a 256` on macOS, `Get-FileHash` in PowerShell or `sha256sum` on Linux, followed by the filename.
 
 This release has been run on Apple silicon. The remaining packages were cross-built and still need testing on their target systems.
 
@@ -32,6 +32,27 @@ This release has been run on Apple silicon. The remaining packages were cross-bu
 4. **Check the result.** Run `mise exec -- node -v` in the project directory. You should see v20.x. The same command in a directory with no overrides should show v22.x.
 
 Choose **仅安装** to download without changing your active version. Click the current version on the overview to switch between installed versions. Activating a version replaces the tool’s entry in the selected scope with one fixed version. Removing a project from the list leaves its files intact.
+
+## Choose an installation directory
+
+Open **设置 → 环境安装位置 → 更改目录** and select an empty folder dedicated to development tools. You can return to a directory previously selected in the app or click **恢复默认** to restore the default.
+
+Switching directories keeps existing files and configuration in place. Versions missing from the new directory can be installed or imported. This setting uses [MISE_INSTALLS_DIR](https://mise.jdx.dev/directories.html). The mise executable, cache and configuration files stay where they are.
+
+Select Bash/Zsh, Fish or PowerShell under **同步到终端**. Copy the command and run it before activating mise. Add it to your shell startup file for future sessions and remove it when you restore the default. MiseDesk leaves your startup files untouched.
+
+![Install directory and terminal setup](docs/install-directory.png)
+
+## Import a local installation
+
+1. Choose **环境总览 → 导入本机环境** and pick a tool. You can also start from the version manager.
+2. Choose a detected installation or click **选择目录** to select a trusted installation root or its `bin` folder. On macOS, you can select a `.jdk` bundle. Avoid shared system folders such as `/usr`.
+3. Verify or enter the version. If the name is already taken, use a unique label such as `local-22`. Click **确认导入**. Switch to the version under **管理版本**.
+4. To disconnect it, deactivate it in any environments that use it and click **解除链接**. Your original installation stays in place.
+
+MiseDesk uses [mise link](https://mise.jdx.dev/cli/link.html) and leaves existing files and configuration intact. An existing version request may match the imported tool automatically. Keep the source directory available. The filesystem must support symbolic links and the installation layout must be compatible with the mise backend.
+
+![Select an existing Node.js installation](docs/import.png)
 
 ## Explore the app
 
@@ -62,7 +83,7 @@ Removing mise keeps tools, caches and project configuration. MiseDesk leaves you
 
 This repository distributes documentation, screenshots and desktop packages. The MiseDesk application source is private. GitHub’s automatic source archives contain only the documentation and images.
 
-Developed by **程序员苏禾** · [xp0920ww@163.com](mailto:xp0920ww@163.com) · [Open an issue](https://github.com/XP-WW/mise-ui/issues/new)
+Developed by **程序员苏禾** · [xp0920ww@163.com](mailto:xp0920ww@163.com) · [Open an issue](https://github.com/XP-WW/mise-desk/issues/new)
 
 Please include your OS, processor architecture, MiseDesk and mise versions, reproduction steps and relevant errors. Remove tokens and private paths before posting.
 

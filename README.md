@@ -2,9 +2,9 @@
 <h1 align="center">MiseDesk</h1>
 <p align="center">用中文桌面界面安装开发工具，在全局和项目之间切换版本。</p>
 <p align="center">
-  <a href="https://github.com/XP-WW/mise-ui/releases/latest"><strong>下载最新版</strong></a> ·
-  <a href="https://github.com/XP-WW/mise-ui/releases">历史版本</a> ·
-  <a href="https://github.com/XP-WW/mise-ui/issues">问题反馈</a> ·
+  <a href="https://github.com/XP-WW/mise-desk/releases/latest"><strong>下载最新版</strong></a> ·
+  <a href="https://github.com/XP-WW/mise-desk/releases">历史版本</a> ·
+  <a href="https://github.com/XP-WW/mise-desk/issues">问题反馈</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -14,15 +14,15 @@
 
 ## 下载安装
 
-**MiseDesk 1.1.1** 提供以下六个安装包。Intel 和 AMD 电脑通常选 x64，苹果 M 系列芯片和 Windows on Arm 设备选 ARM64。
+**MiseDesk 1.2.0** 提供以下六个安装包。Intel 和 AMD 电脑通常选 x64，苹果 M 系列芯片和 Windows on Arm 设备选 ARM64。
 
 | 系统 | x64 | ARM64 | 安装方法 |
 | --- | --- | --- | --- |
-| macOS | [Intel 版 ZIP](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-mac-x64.zip) | [Apple 芯片版 ZIP](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-mac-arm64.zip) | 解压后将 MiseDesk 拖入“应用程序” |
-| Windows | [x64 安装程序](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-win-x64.exe) | [ARM64 安装程序](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-win-arm64.exe) | 双击运行下载的 EXE 文件 |
-| Linux | [x86_64 AppImage](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-linux-x86_64.AppImage) | [ARM64 AppImage](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/MiseDesk-1.1.1-linux-arm64.AppImage) | 赋予文件执行权限后运行 |
+| macOS | [Intel 版 ZIP](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-mac-x64.zip) | [Apple 芯片版 ZIP](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-mac-arm64.zip) | 解压后将 MiseDesk 拖入“应用程序” |
+| Windows | [x64 安装程序](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-win-x64.exe) | [ARM64 安装程序](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-win-arm64.exe) | 双击运行下载的 EXE 文件 |
+| Linux | [x86_64 AppImage](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-linux-x86_64.AppImage) | [ARM64 AppImage](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/MiseDesk-1.2.0-linux-arm64.AppImage) | 赋予文件执行权限后运行 |
 
-macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系统可能提示无法验证开发者，请从本仓库下载并核对 [SHA-256 校验值](https://github.com/XP-WW/mise-ui/releases/download/v1.1.1/SHA256SUMS.txt)。本版已在 Apple 芯片 Mac 上运行验证，其他平台为交叉构建，尚未逐一实机测试。
+macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系统可能提示无法验证开发者，请从本仓库下载并核对 [SHA-256 校验值](https://github.com/XP-WW/mise-desk/releases/download/v1.2.0/SHA256SUMS.txt)。本版已在 Apple 芯片 Mac 上运行验证，其他平台为交叉构建，尚未逐一实机测试。
 
 <details>
 <summary>如何校验下载文件？</summary>
@@ -31,9 +31,9 @@ macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系�
 
 | 系统 | 命令 |
 | --- | --- |
-| macOS | <code>shasum -a 256 MiseDesk-1.1.1-mac-arm64.zip</code> |
-| Windows PowerShell | <code>Get-FileHash .\MiseDesk-1.1.1-win-x64.exe -Algorithm SHA256</code> |
-| Linux | <code>sha256sum MiseDesk-1.1.1-linux-x86_64.AppImage</code> |
+| macOS | <code>shasum -a 256 MiseDesk-1.2.0-mac-arm64.zip</code> |
+| Windows PowerShell | <code>Get-FileHash .\MiseDesk-1.2.0-win-x64.exe -Algorithm SHA256</code> |
+| Linux | <code>sha256sum MiseDesk-1.2.0-linux-x86_64.AppImage</code> |
 
 </details>
 
@@ -45,6 +45,27 @@ macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系�
 4. **验证结果**。如果终端已能运行 mise，在该项目目录执行 `mise exec -- node -v`，应看到 `v20` 开头的版本号。在未覆盖全局配置的目录执行同一命令，应看到 `v22` 开头的版本号。
 
 只想先下载？选择“仅安装”可保留当前配置。以后在“环境总览”点击当前版本，就能切换到已安装的其他版本。启用版本会将所选环境中该工具的配置替换为一个固定版本。
+
+## 自定义安装位置
+
+打开 **设置 → 环境安装位置 → 更改目录**，选择一个专用的空文件夹。切换后，MiseDesk 从该位置读取和安装工具。可以重新选择曾在应用里设置过的目录，或点击“恢复默认”。
+
+- **原文件会保留**。切换不会移动旧版本，也不会改写全局或项目配置。新目录缺少的版本会显示为“待安装”，可以重新安装或导入原有版本。
+- **让终端使用相同目录**。在“同步到终端”选择 Bash/Zsh、Fish 或 PowerShell，复制并在激活 mise 之前执行命令。要长期生效，请将命令加入对应的 Shell 启动文件。恢复默认后请移除先前添加的设置。MiseDesk 不自动修改启动文件。
+- 这项设置通过 [MISE_INSTALLS_DIR](https://mise.jdx.dev/directories.html) 指定工具安装位置。mise 程序、缓存和配置文件保留原位置。
+
+![更改工具安装目录与复制终端命令](docs/install-directory.png)
+
+## 导入本机已有环境
+
+1. 在 **环境总览 → 导入本机环境** 选择 Node.js、Java、Python 等工具。也可以从单个工具的“管理版本”窗口进入。
+2. 从发现的安装中选择一个，或点击“选择目录”手动指定可信的安装根目录或其 `bin` 目录。macOS 可直接选择 `.jdk` 文件夹。请勿选用 `/usr` 等公共目录。
+3. 核对版本号，必要时手动填写。相同版本已经存在时，可用 `local-22` 等名称区分。确认导入后，在“管理版本”中切换到该版本。
+4. 需要移除时，先在引用该版本的环境中停用或切换，再点击“解除链接”。原始文件保留在原目录。
+
+导入采用 [mise link](https://mise.jdx.dev/cli/link.html)，不复制安装文件，也不会强制覆盖同名版本。导入本身不修改配置，已有配置可能自动匹配该版本。请保留源目录，并确保磁盘支持符号链接。各工具的可用性取决于其安装布局和 mise 后端。
+
+![查找本机 Node.js 安装并核对版本](docs/import.png)
 
 ## 更多功能
 
@@ -87,7 +108,7 @@ macOS 版使用临时签名，未经 Apple 公证。Windows 版未签名。系�
 
 ## 反馈与联系
 
-作者 **程序员苏禾** · [xp0920ww@163.com](mailto:xp0920ww@163.com) · [提交问题](https://github.com/XP-WW/mise-ui/issues/new)
+作者 **程序员苏禾** · [xp0920ww@163.com](mailto:xp0920ww@163.com) · [提交问题](https://github.com/XP-WW/mise-desk/issues/new)
 
 反馈时请附上操作系统、芯片架构、MiseDesk 和 mise 版本、复现步骤及相关报错。请先移除日志中的令牌、私人路径等敏感信息。也可在“设置 → 关于”复制作者邮箱。
 
